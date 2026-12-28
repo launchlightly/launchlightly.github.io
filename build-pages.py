@@ -29,7 +29,7 @@ def page(title, description, body, script=''):
   <nav><a href="./#pricing">Pricing</a><a href="migrate.html">Migrate</a><a class="opt" href="{APP}/blob/main/docs/COMPATIBILITY.md">Compatibility</a><a href="{APP}">GitHub</a></nav>
 </div></header>
 {body}
-<footer><div class="wrap"><p>MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly or Cloudflare. Their names are used only to say what it works with and what it costs.</p></div></footer>
+<footer><div class="wrap"><p>MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly or Cloudflare. Their names are used only to say what it works with and what it costs.</p><p><a href="https://ko-fi.com/codewrath">Buy me a coffee</a> <a href="https://github.com/sponsors/HarshalKudale">Sponsor</a></p></div></footer>
 {script}</body>
 </html>
 """

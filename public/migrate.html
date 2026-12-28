@@ -7,16 +7,17 @@
 <meta name="description" content="Move your flags and apps in seven steps.">
 <meta property="og:title" content="Migrate from LaunchDarkly to LaunchLightly">
 <meta property="og:description" content="Move your flags and apps in seven steps.">
-<meta property="og:image" content="https://launchlightly.github.io/images/dashboard-flags.png">
+<meta property="og:image" content="https://launchlightly.github.io/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap">
+<header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="favicon.svg" alt="">LaunchLightly</a>
-  <nav><a href="migrate.html">Migrate</a><a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a><a href="https://github.com/launchlightly/launchlightly">GitHub</a></nav>
-</header>
+  <nav><a href="./#pricing">Pricing</a><a href="migrate.html">Migrate</a><a class="opt" href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a><a href="https://github.com/launchlightly/launchlightly">GitHub</a></nav>
+</div></header>
 <main class="wrap doc">
 <h1>Migrate from LaunchDarkly</h1>
 <p>Your apps keep LaunchDarkly's SDKs. Their keys and service URLs change.</p>
@@ -25,7 +26,8 @@
 <p>Read <a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a>. Be careful if an app uses an untested SDK (iOS, Flutter, C++, Rust and others), reads flags from Redis or DynamoDB, or uses the Vercel, Fastly or Akamai edge SDKs. Each app must let you set the SDK's service URLs.</p>
 
 <h2>2. Deploy</h2>
-<p><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/launchlightly/launchlightly">Deploy to Cloudflare</a>, set the two secrets it asks for, and create your owner account.</p>
+<a class="cf" href="https://deploy.workers.cloudflare.com/?url=https://github.com/launchlightly/launchlightly"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" width="184" height="39"></a>
+<p>Set the two secrets it asks for, and create your owner account.</p>
 
 <h2>3. Get two things from LaunchDarkly</h2>
 <ul>
@@ -82,9 +84,6 @@ new LDClient($sdkKey, ['base_uri' =&gt; $url, 'events_uri' =&gt; $url]);</pre>
 <h2>7. Roll back</h2>
 <p>Put the old keys and URLs back. Changes made in LaunchLightly are not copied to LaunchDarkly.</p>
 </main>
-<footer class="wrap">
-  MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly.
-  The name LaunchDarkly is used only to say which SDKs and APIs it works with.
-</footer>
+<footer><div class="wrap"><p>MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly or Cloudflare. Their names are used only to say what it works with and what it costs.</p></div></footer>
 </body>
 </html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchLightly: open source feature flags on Cloudflare</title>
+<meta name="description" content="Self-hosted feature flags that work with LaunchDarkly's open-source SDKs.">
+<meta property="og:title" content="LaunchLightly: open source feature flags on Cloudflare">
+<meta property="og:description" content="Self-hosted feature flags that work with LaunchDarkly's open-source SDKs.">
+<meta property="og:image" content="https://launchlightly.github.io/images/dashboard-flags.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="">LaunchLightly</a>
+  <nav><a href="migrate.html">Migrate</a><a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a><a href="https://github.com/launchlightly/launchlightly">GitHub</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+  <h1>Feature flags in your own<br>Cloudflare account</h1>
+  <p>Open source, and works with LaunchDarkly's open-source SDKs. Change the keys and URLs, keep your code.</p>
+  <div class="actions">
+    <a class="button primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/launchlightly/launchlightly">Deploy to Cloudflare</a>
+    <a class="button" href="migrate.html">Migrate from LaunchDarkly</a>
+    <a class="button" href="https://github.com/launchlightly/launchlightly">View on GitHub</a>
+  </div>
+</div>
+<div class="wrap"><img class="shot" src="images/dashboard-flags.png" alt="The flags list in the LaunchLightly dashboard" width="1920" height="1200"></div>
+<section class="wrap"><div class="grid">
+<div class="card"><h3>Your account, your data</h3><p>Runs on Workers, D1, KV and Durable Objects in your own Cloudflare account. There is no hosted service.</p></div><div class="card"><h3>Keep your SDKs</h3><p>Apps keep LaunchDarkly's open-source SDKs. You change their keys and service URLs.</p></div><div class="card"><h3>Live updates</h3><p>A change in the dashboard is pushed to connected SDKs over their streams.</p></div><div class="card"><h3>Targeting</h3><p>Individual targets, rules, percentage rollouts, segments, prerequisites and multi-context.</p></div><div class="card"><h3>Release tools</h3><p>Experiments, progressive and guarded rollouts, holdouts, release pipelines and scheduled changes.</p></div><div class="card"><h3>Team tools</h3><p>Custom roles, teams, approvals, audit log, OIDC single sign-on, webhooks and triggers.</p></div>
+</div></section>
+<section class="wrap">
+  <h2>New keys and URLs, not a rewrite</h2>
+<pre>const client = init(process.env.SDK_KEY, {
+  baseUri:   'https://flags.example.com',
+  streamUri: 'https://flags.example.com',
+  eventsUri: 'https://flags.example.com',
+});</pre>
+</section>
+<section class="wrap">
+  <h2>What we tested</h2>
+  <p>We recorded a Node.js server app and a browser app on LaunchDarkly, imported the project, and ran the same apps against LaunchLightly on Cloudflare. All 3,639 results matched, including percentage rollouts and a live change.</p>
+  <p>That test used 14 flags. It did not cover mobile SDKs, secure mode, big segments or experiments, and the project has not been load tested. Use Workers Paid for production. <a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">See what is supported</a>.</p>
+</section>
+<section class="wrap"><img class="shot" src="images/dashboard-targeting.png" alt="Targeting rules for one flag" width="1920" height="1200" loading="lazy"></section>
+</main>
+<footer class="wrap">
+  MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly.
+  The name LaunchDarkly is used only to say which SDKs and APIs it works with.
+</footer>
+</body>
+</html>

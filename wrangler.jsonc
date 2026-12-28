@@ -1,0 +1,6 @@
+// The website as a static-assets Worker, for those who want their own copy on Cloudflare.
+{
+  "name": "launchlightly-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

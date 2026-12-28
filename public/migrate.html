@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate from LaunchDarkly to LaunchLightly</title>
+<meta name="description" content="Move your flags and apps in seven steps.">
+<meta property="og:title" content="Migrate from LaunchDarkly to LaunchLightly">
+<meta property="og:description" content="Move your flags and apps in seven steps.">
+<meta property="og:image" content="https://launchlightly.github.io/images/dashboard-flags.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="">LaunchLightly</a>
+  <nav><a href="migrate.html">Migrate</a><a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a><a href="https://github.com/launchlightly/launchlightly">GitHub</a></nav>
+</header>
+<main class="wrap doc">
+<h1>Migrate from LaunchDarkly</h1>
+<p>Your apps keep LaunchDarkly's SDKs. Their keys and service URLs change.</p>
+
+<h2>1. Check that you can move</h2>
+<p>Read <a href="https://github.com/launchlightly/launchlightly/blob/main/docs/COMPATIBILITY.md">Compatibility</a>. Be careful if an app uses an untested SDK (iOS, Flutter, C++, Rust and others), reads flags from Redis or DynamoDB, or uses the Vercel, Fastly or Akamai edge SDKs. Each app must let you set the SDK's service URLs.</p>
+
+<h2>2. Deploy</h2>
+<p><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/launchlightly/launchlightly">Deploy to Cloudflare</a>, set the two secrets it asks for, and create your owner account.</p>
+
+<h2>3. Get two things from LaunchDarkly</h2>
+<ul>
+<li>An API access token with the Reader role.</li>
+<li>The SDK key of each environment whose segments have percentage rules. LaunchDarkly's REST API does not return segment salts, so without it different contexts would match those rules.</li>
+</ul>
+
+<h2>4. Import</h2>
+<p>In the dashboard, open the project menu and choose <b>Import from LaunchDarkly</b>. Copy the new SDK keys when it finishes, and read any warnings.</p>
+<table>
+<tr><th>Imported</th><th>Not imported</th></tr>
+<tr><td>Environments</td><td>Environment settings such as secure mode and approvals</td></tr>
+<tr><td>Flags, targeting and rollout salts</td><td>Members, teams, roles, webhooks, triggers, scheduled changes</td></tr>
+<tr><td>Segments and migration settings</td><td>Metrics, experiments, release pipelines, history, big segment members</td></tr>
+</table>
+
+<h2>5. Point your apps at it</h2>
+<p>Use the new keys from the <b>Environments</b> page and your Worker's URL.</p>
+<pre>// Node.js, React Native
+init(sdkKey, { baseUri: URL, streamUri: URL, eventsUri: URL });
+
+// Browser: launchdarkly-js-client-sdk (and the React SDK)
+LDClient.initialize(clientSideId, context, { baseUrl: URL, streamUrl: URL, eventsUrl: URL });
+
+// Browser: @launchdarkly/js-client-sdk
+createClient(clientSideId, context, { baseUri: URL, streamUri: URL, eventsUri: URL });
+
+// Go
+ld.Config{ServiceEndpoints: ldcomponents.RelayProxyEndpoints(URL)}
+
+# Python
+Config(sdk_key, base_uri=URL, stream_uri=URL, events_uri=URL)
+
+// Java, Android
+.serviceEndpoints(Components.serviceEndpoints().relayProxy(URI.create(URL)))
+
+// .NET
+.ServiceEndpoints(Components.ServiceEndpoints().RelayProxy(new Uri(URL)))
+
+# Ruby
+LaunchDarkly::Config.new(base_uri: URL, stream_uri: URL, events_uri: URL)
+
+// PHP
+new LDClient($sdkKey, ['base_uri' =&gt; $url, 'events_uri' =&gt; $url]);</pre>
+<p>In secure mode, the server computing <code>secureModeHash()</code> must use the new SDK key.</p>
+
+<h2>6. Verify, then switch</h2>
+<ol>
+<li>Switch a test or staging environment first.</li>
+<li>Compare the same contexts in both systems, including a percentage rollout.</li>
+<li>Change a flag in LaunchLightly and check that a running app sees it.</li>
+</ol>
+
+<h2>7. Roll back</h2>
+<p>Put the old keys and URLs back. Changes made in LaunchLightly are not copied to LaunchDarkly.</p>
+</main>
+<footer class="wrap">
+  MIT licensed. LaunchLightly is an independent project, not affiliated with or endorsed by LaunchDarkly.
+  The name LaunchDarkly is used only to say which SDKs and APIs it works with.
+</footer>
+</body>
+</html>
